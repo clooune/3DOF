@@ -19,7 +19,7 @@ x = 0.0 # global position
 y = 0.0
 theta = 0.0
 
-# this coordinate system is relative to the y-axis to closer resemble NED
+# y axis is forward in this sim
 vx = v * np.sin(theta) # 0 
 vy = v * np.cos(theta) # 5
 
@@ -86,7 +86,7 @@ def to_body_frame(triangle_world, x, y, theta):
     mult_mat = np.array([[c, s],
                        [-s, c]])
     shifted = triangle_world - np.array([x, y]) # translate
-    return shifted @ mult_mat.T # rotate
+    return shifted @ mult_mat # rotate
 
 def update(frame):
     tri_patch.set_xy(triangle_frames[frame])
